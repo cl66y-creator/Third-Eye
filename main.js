@@ -232,3 +232,49 @@ document.addEventListener("keydown", (e) => {
   paintMute();
   paintTime();
 })();
+
+/* ── scroll reveal: content rises into place as you scroll ── */
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const groups = [
+    [".hero-copy > *", ""],
+    [".hero-demo .phone", "reveal-right"],
+    [".hero-demo .player", ""],
+    [".section-head > *", ""],
+    [".grid > .card", ""],
+    [".steps > li", ""],
+    [".use-grid > *", ""],
+    [".prompts > *", ""],
+    [".picker", ""],
+    [".guide-picker", ""],
+    [".guide-steps > li", ""],
+    [".foot", ""],
+  ];
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+  const seen = new Set();
+  groups.forEach(([sel, extra]) => {
+    document.querySelectorAll(sel).forEach((el) => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      // stagger siblings that arrive together
+      const sibs = Array.from(el.parentElement.children).filter((n) => n.matches(sel.split(" > ").pop()));
+      const i = Math.max(0, sibs.indexOf(el));
+      el.style.setProperty("--d", Math.min(i, 5) * 90 + "ms");
+      el.classList.add("reveal");
+      if (extra) el.classList.add(extra);
+    });
+  });
+
+  document.documentElement.classList.add("reveal-ready");
+  seen.forEach((el) => io.observe(el));
+})();
