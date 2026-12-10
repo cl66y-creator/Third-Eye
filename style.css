@@ -13,7 +13,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
@@ -21,7 +21,11 @@ body {
   font: 400 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
+
+main { overflow-x: clip; }
 
 a { color: inherit; text-decoration: none; }
 h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
@@ -101,7 +105,9 @@ code {
 .hero-glow {
   position: absolute;
   inset: -140px -40% auto -40%;
+  max-width: none;
   height: 640px;
+  pointer-events: none;
   z-index: -1;
   background:
     radial-gradient(48% 58% at 50% 32%, rgba(63, 125, 255, 0.26), transparent 72%),
