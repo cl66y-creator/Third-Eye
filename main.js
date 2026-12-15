@@ -246,7 +246,9 @@ document.addEventListener("keydown", (e) => {
     [".grid > .card", ""],
     [".steps > li", ""],
     [".use-grid > *", ""],
-    [".prompts > *", ""],
+    [".plat", ""],
+    [".hero-platforms", ""],
+    [".ticker", ""],
     [".picker", ""],
     [".guide-picker", ""],
     [".guide-steps > li", ""],
@@ -278,3 +280,57 @@ document.addEventListener("keydown", (e) => {
   document.documentElement.classList.add("reveal-ready");
   seen.forEach((el) => io.observe(el));
 })();
+
+/* ── scroll progress bar ── */
+(() => {
+  const bar = document.getElementById("progress");
+  if (!bar) return;
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+
+/* ── cursor spotlight on cards + phone tilt (mouse devices only) ── */
+(() => {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  document.querySelectorAll(".card, .list-card, .steps > li, .guide-steps > li, .dl-card").forEach((el) => el.classList.add("spot"));
+
+  document.addEventListener("pointermove", (e) => {
+    const el = e.target.closest && e.target.closest(".spot");
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", e.clientX - r.left + "px");
+    el.style.setProperty("--my", e.clientY - r.top + "px");
+  }, { passive: true });
+
+  const demo = document.querySelector(".hero-demo");
+  const phone = document.getElementById("phone");
+  if (!demo || !phone || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  demo.addEventListener("pointermove", (e) => {
+    const r = demo.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    phone.style.setProperty("--ry", (x * 12).toFixed(2) + "deg");
+    phone.style.setProperty("--rx", (-y * 9).toFixed(2) + "deg");
+  });
+  demo.addEventListener("pointerleave", () => {
+    phone.style.setProperty("--ry", "0deg");
+    phone.style.setProperty("--rx", "0deg");
+  });
+})();
+
+/* ── analytics: count downloads (custom events need a Vercel Pro plan; harmless otherwise) ── */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[download]");
+  if (!a || typeof window.va !== "function") return;
+  const file = (a.getAttribute("href") || "").split("/").pop();
+  if (!file || file === "#") return;
+  try { window.va("event", { name: "Download", data: { file } }); } catch { /* ignore */ }
+});
