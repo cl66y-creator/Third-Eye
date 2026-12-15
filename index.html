@@ -7,14 +7,25 @@
 <meta name="description" content="Third Eye rebuilds a reference reel as code, renders the MP4, and checks the result. Pick your agent and download the skill." />
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="style.css" />
+  <!-- Vercel Web Analytics (active once Analytics is enabled in the Vercel dashboard) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="bar">
   <a class="brand" href="#top">
     <img src="assets/logo.svg" alt="" width="30" height="30" />
     <span>Third Eye</span>
   </a>
+  <nav class="bar-links" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#platforms">Platforms</a>
+    <a href="#install">Install</a>
+  </nav>
   <div class="bar-actions">
     <a class="btn btn-sm" href="#agents">Download</a>
   </div>
@@ -34,8 +45,18 @@
       <a class="btn" href="#agents">Get the skill</a>
       <a class="btn btn-ghost" href="#how">How it works</a>
     </div>
+    <div class="hero-platforms" aria-label="Works with Facebook, Instagram and TikTok reels">
+      <span>Works with reels from</span>
+      <img src="assets/logos/facebook.svg" alt="Facebook" width="26" height="26" />
+      <img src="assets/logos/instagram.svg" alt="Instagram" width="26" height="26" />
+      <img src="assets/logos/tiktok.svg" alt="TikTok" width="26" height="26" />
+    </div>
     </div>
     <div class="hero-demo">
+      <span class="chip chip-a" aria-hidden="true"><i></i>Keyframes</span>
+      <span class="chip chip-b" aria-hidden="true"><i></i>Transcript</span>
+      <span class="chip chip-c" aria-hidden="true"><i></i>Timeline</span>
+      <span class="chip chip-d" aria-hidden="true"><i></i>MP4 ready</span>
       <div class="phone" id="phone">
         <span class="phone-btn phone-btn-a" aria-hidden="true"></span>
         <span class="phone-btn phone-btn-b" aria-hidden="true"></span>
@@ -67,6 +88,39 @@
       </div>
     </div>
     </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group"><span>Keyframes</span><span>Transcript</span><span>Timeline</span><span>Web animation</span><span>Check pass</span><span>MP4 export</span></div>
+      <div class="ticker-group"><span>Keyframes</span><span>Transcript</span><span>Timeline</span><span>Web animation</span><span>Check pass</span><span>MP4 export</span></div>
+    </div>
+  </div>
+
+  <section class="section platforms" id="platforms">
+    <div class="section-head">
+      <p class="eyebrow">Works with</p>
+      <h2>Any reel. <span class="grad">Three platforms.</span></h2>
+      <p class="sub">Send a reel from Facebook, Instagram or TikTok, as a file or a public link. You must own the footage or have permission to use it.</p>
+    </div>
+    <div class="plat-grid">
+      <article class="plat" style="--brand:24,119,242">
+        <span class="plat-logo"><img src="assets/logos/facebook.svg" alt="" width="44" height="44" /></span>
+        <h3>Facebook Reels</h3>
+        <p>Short vertical video from Facebook, rebuilt scene by scene.</p>
+      </article>
+      <article class="plat" style="--brand:214,41,118">
+        <span class="plat-logo"><img src="assets/logos/instagram.svg" alt="" width="44" height="44" /></span>
+        <h3>Instagram Reels</h3>
+        <p>Keeps the timing, the text moves and the cuts of the original.</p>
+      </article>
+      <article class="plat" style="--brand:37,244,238">
+        <span class="plat-logo"><img src="assets/logos/tiktok.svg" alt="" width="44" height="44" /></span>
+        <h3>TikTok videos</h3>
+        <p>Fast edits and caption styles come back as clean web animation.</p>
+      </article>
+    </div>
+    <p class="tm-note">Facebook, Instagram and TikTok are trademarks of their owners. Third Eye is not affiliated with or endorsed by them.</p>
   </section>
 
   <section class="section" id="what">
@@ -165,14 +219,6 @@
           <li>A short note on what it had to substitute.</li>
         </ul>
       </article>
-    </div>
-
-    <p class="h3-sub">Prompt examples</p>
-    <div class="prompts">
-      <p class="prompt">“Recreate this reel. Keep the timing and the layout. Change the text to our copy.”</p>
-      <p class="prompt">“Keep the style. Swap the colours to navy and white. Change the button to ‘Book a call’.”</p>
-      <p class="prompt">“Rebuild the same reel at 1080×1080 for LinkedIn. Keep the music.”</p>
-      <p class="prompt">“Show me a preview before you render the final file.”</p>
     </div>
 
     <p class="note">Missing a font or a clip? Ask for a close substitute. The skill will tell you what it changed. To fix one part, quote the time code: “the text at 36 s overlaps — fix it and render again”.</p>
