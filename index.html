@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Third Eye — Video Replication Skill</title>
+<meta name="description" content="Third Eye rebuilds a reference reel as code, renders the MP4, and checks the result. Pick your agent and download the skill." />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="style.css" />
+  <!-- Vercel Web Analytics (active once Analytics is enabled in the Vercel dashboard) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="#top">
+    <img src="assets/logo.svg" alt="" width="30" height="30" />
+    <span>Third Eye</span>
+  </a>
+  <nav class="bar-links" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#platforms">Platforms</a>
+    <a href="#install">Install</a>
+  </nav>
+  <div class="bar-actions">
+    <a class="btn btn-sm" href="#agents">Download</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid">
+    <div class="hero-copy">
+    <img class="hero-mark" src="assets/logo.svg" alt="" width="80" height="80" />
+    <p class="eyebrow">Video replication skill</p>
+    <h1>Turn a reel into <span class="grad">code.</span></h1>
+    <p class="lede">The skill reads a reference video, writes its timeline, rebuilds it as a web animation, and exports the MP4.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#agents">Get the skill</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+    </div>
+    <div class="hero-platforms" aria-label="Works with Facebook, Instagram and TikTok reels">
+      <span>Works with reels from</span>
+      <img src="assets/logos/facebook.svg" alt="Facebook" width="26" height="26" />
+      <img src="assets/logos/instagram.svg" alt="Instagram" width="26" height="26" />
+      <img src="assets/logos/tiktok.svg" alt="TikTok" width="26" height="26" />
+    </div>
+    </div>
+    <div class="hero-demo">
+      <span class="chip chip-a" aria-hidden="true"><i></i>Keyframes</span>
+      <span class="chip chip-b" aria-hidden="true"><i></i>Transcript</span>
+      <span class="chip chip-c" aria-hidden="true"><i></i>Timeline</span>
+      <span class="chip chip-d" aria-hidden="true"><i></i>MP4 ready</span>
+      <div class="phone" id="phone">
+        <span class="phone-btn phone-btn-a" aria-hidden="true"></span>
+        <span class="phone-btn phone-btn-b" aria-hidden="true"></span>
+        <span class="phone-btn phone-btn-c" aria-hidden="true"></span>
+        <div class="phone-screen">
+          <video id="heroVideo" src="assets/video/thirdeye-reel.mp4" poster="assets/video/thirdeye-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Third Eye demo reel"></video>
+          <span class="phone-island" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="player" role="group" aria-label="Video controls">
+        <button class="pbtn" type="button" id="videoPlay" aria-pressed="false" title="Pause video">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path class="ico-pause" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" />
+            <path class="ico-play" d="M8 5.2v13.6L19 12z" />
+          </svg>
+          <span class="sr-only">Pause video</span>
+        </button>
+        <input class="seek" id="videoSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek video" />
+        <span class="ptime" id="videoTime">0:00 / 0:00</span>
+        <button class="pbtn" type="button" id="videoSound" aria-pressed="false" title="Unmute video">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path class="spk-body" d="M4 9.4h3.3L12.6 5v14L7.3 14.6H4z" />
+            <path class="spk-wave" d="M15.6 9.2a4.4 4.4 0 0 1 0 5.6" />
+            <path class="spk-wave" d="M18.2 6.6a8 8 0 0 1 0 10.8" />
+            <path class="spk-slash" d="M5.4 5.6l13.2 12.8" />
+          </svg>
+          <span class="sr-only">Unmute video</span>
+        </button>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group"><span>Keyframes</span><span>Transcript</span><span>Timeline</span><span>Web animation</span><span>Check pass</span><span>MP4 export</span></div>
+      <div class="ticker-group"><span>Keyframes</span><span>Transcript</span><span>Timeline</span><span>Web animation</span><span>Check pass</span><span>MP4 export</span></div>
+    </div>
+  </div>
+
+  <section class="section platforms" id="platforms">
+    <div class="section-head">
+      <p class="eyebrow">Works with</p>
+      <h2>Any reel. <span class="grad">Three platforms.</span></h2>
+      <p class="sub">Send a reel from Facebook, Instagram or TikTok, as a file or a public link. You must own the footage or have permission to use it.</p>
+    </div>
+    <div class="plat-grid">
+      <article class="plat" style="--brand:24,119,242">
+        <span class="plat-logo"><img src="assets/logos/facebook.svg" alt="" width="44" height="44" /></span>
+        <h3>Facebook Reels</h3>
+        <p>Short vertical video from Facebook, rebuilt scene by scene.</p>
+      </article>
+      <article class="plat" style="--brand:214,41,118">
+        <span class="plat-logo"><img src="assets/logos/instagram.svg" alt="" width="44" height="44" /></span>
+        <h3>Instagram Reels</h3>
+        <p>Keeps the timing, the text moves and the cuts of the original.</p>
+      </article>
+      <article class="plat" style="--brand:37,244,238">
+        <span class="plat-logo"><img src="assets/logos/tiktok.svg" alt="" width="44" height="44" /></span>
+        <h3>TikTok videos</h3>
+        <p>Fast edits and caption styles come back as clean web animation.</p>
+      </article>
+    </div>
+    <p class="tm-note">Facebook, Instagram and TikTok are trademarks of their owners. Third Eye is not affiliated with or endorsed by them.</p>
+  </section>
+
+  <section class="section" id="what">
+    <div class="section-head">
+      <p class="eyebrow">01 — What it does</p>
+      <h2>A rebuild, not a recording.</h2>
+    </div>
+    <div class="grid grid-4">
+      <article class="card">
+        <span class="num">Reads</span>
+        <h3>Frames and cuts</h3>
+        <p>Finds scenes, text changes and motion.</p>
+      </article>
+      <article class="card">
+        <span class="num">Writes</span>
+        <h3>A spec</h3>
+        <p>Layout, type, colour, easing, audio cues.</p>
+      </article>
+      <article class="card">
+        <span class="num">Builds</span>
+        <h3>Exact frames</h3>
+        <p>Each frame is a function of time.</p>
+      </article>
+      <article class="card">
+        <span class="num">Checks</span>
+        <h3>Its own output</h3>
+        <p>Clipping, flicker, empty frames, transitions.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head">
+      <p class="eyebrow">02 — How it works</p>
+      <h2>Seven steps, one pass.</h2>
+      <p class="sub">The skill runs the same order every time. Each step leaves a file you can open and check.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Give a reel</h3>
+        <p>Send a video file or a public link. You must own the footage or have permission to use it. The skill does not break logins, paywalls or copy protection.</p>
+      </li>
+      <li>
+        <h3>Read the video</h3>
+        <p>It takes stills twice a second, and more often around cuts and text changes. Then it builds a contact sheet and a list of scenes with time codes.</p>
+      </li>
+      <li>
+        <h3>Write the plan</h3>
+        <p>It writes a visual spec: layout, type sizes, colours, motion, easing and audio cues. It also writes a scene timeline. Anything it cannot see is marked as a guess.</p>
+      </li>
+      <li>
+        <h3>Build the page</h3>
+        <p>The rebuild is HTML, CSS and JavaScript. Every value is a function of time, so frame 900 is the same on every run. No timer drift and no random flicker.</p>
+      </li>
+      <li>
+        <h3>Render the video</h3>
+        <p>A hidden browser sets each frame and takes a shot. FFmpeg joins the shots into an MP4 and adds your audio. This is not a screen recording.</p>
+      </li>
+      <li>
+        <h3>Check the result</h3>
+        <p>It reads the new MP4 across the full timeline. It looks for text that overlaps, clipping, flicker, empty frames and bad cuts. You get a list of faults with time codes.</p>
+      </li>
+      <li>
+        <h3>Hand it over</h3>
+        <p>You get the MP4, the project folder, the spec and the timeline. Change the text, the colours or the timing, then render again.</p>
+      </li>
+    </ol>
+    <p class="note">It rebuilds what it can see. It does not promise an exact copy. Attribution stays in place.</p>
+  </section>
+
+  <section class="section" id="use">
+    <div class="section-head">
+      <p class="eyebrow">03 — How to use it</p>
+      <h2>Say what you want. Check what comes back.</h2>
+      <p class="sub">Install the file first (step 05). Then send one message with the reel and the changes you need.</p>
+    </div>
+
+    <div class="use-grid">
+      <article class="list-card">
+        <h3>Put in your message</h3>
+        <ul>
+          <li>The video file, or a public link.</li>
+          <li>One line that you own the video or may use it.</li>
+          <li>The changes: text, colours, logo, call to action, language.</li>
+          <li>The size: 1080×1920, 1080×1080 or 1920×1080.</li>
+          <li>Keep the audio, replace it, or drop it.</li>
+        </ul>
+      </article>
+      <article class="list-card">
+        <h3>You get back</h3>
+        <ul>
+          <li>The MP4, at 30 fps by default.</li>
+          <li>The project folder: the page, styles and script.</li>
+          <li>The visual spec and the scene timeline.</li>
+          <li>A fault list from the check, with time codes.</li>
+          <li>A short note on what it had to substitute.</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="note">Missing a font or a clip? Ask for a close substitute. The skill will tell you what it changed. To fix one part, quote the time code: “the text at 36 s overlaps — fix it and render again”.</p>
+  </section>
+
+  <section class="section accent-section" id="agents">
+    <div class="section-head">
+      <p class="eyebrow">04 — Get the skill</p>
+      <h2>Pick your agent.</h2>
+      <p class="sub">Each agent gets the file in the shape it reads.</p>
+    </div>
+
+    <div class="picker" role="radiogroup" aria-label="Choose your AI agent">
+      <button class="pick" type="button" role="radio" aria-checked="false" data-agent="claude">
+        <img class="pick-logo" src="assets/logos/claude.svg" alt="" width="24" height="24" />
+        <span class="pick-name">Claude</span>
+      </button>
+      <button class="pick" type="button" role="radio" aria-checked="false" data-agent="freebuff" aria-label="Freebuff">
+        <img class="pick-logo badge-logo" src="assets/logos/freebuff.png" alt="" width="104" height="26" />
+      </button>
+      <button class="pick" type="button" role="radio" aria-checked="false" data-agent="gpt">
+        <img class="pick-logo" src="assets/logos/gpt.svg" alt="" width="24" height="24" />
+        <span class="pick-name">GPT</span>
+      </button>
+    </div>
+
+    <div class="panel" id="panel" aria-live="polite">
+      <p class="panel-empty" id="panelEmpty">Pick one to see the download.</p>
+
+      <div class="panel-body" id="panelBody" hidden>
+        <div class="panel-head">
+          <img id="panelLogo" src="assets/logos/claude.svg" alt="" width="22" height="22" />
+          <h3 id="panelTitle">—</h3>
+        </div>
+        <ol class="panel-steps" id="panelSteps"></ol>
+        <div class="panel-actions">
+          <a class="btn" id="agentDownload" href="#" download>Download</a>
+          <span class="file-chip" id="agentFile">—</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="section-head">
+      <p class="eyebrow">05 — Install the skill</p>
+      <h2>Pick your AI. Follow the steps.</h2>
+      <p class="sub">Each AI installs the skill in its own way. Pick yours and follow the screenshots.</p>
+    </div>
+
+    <div class="guide-picker" role="radiogroup" aria-label="Choose your AI">
+      <button class="guide-pick is-active" type="button" role="radio" aria-checked="true" data-guide="claude">
+        <img class="pick-logo" src="assets/logos/claude.svg" alt="" width="26" height="26" />
+        <span class="guide-name">Claude</span>
+      </button>
+      <button class="guide-pick" type="button" role="radio" aria-checked="false" data-guide="chatgpt">
+        <img class="pick-logo" src="assets/logos/gpt.svg" alt="" width="26" height="26" />
+        <span class="guide-name">ChatGPT</span>
+      </button>
+      <button class="guide-pick" type="button" role="radio" aria-checked="false" data-guide="freebuff" aria-label="Freebuff">
+        <img class="pick-logo badge-logo" src="assets/logos/freebuff.png" alt="" width="98" height="24" />
+      </button>
+    </div>
+
+    <div class="guide-panel" id="guideClaude">
+      <ol class="guide-steps">
+        <li>
+          <div class="guide-text">
+            <h3>Open Claude and go to Plugins.</h3>
+            <p>Click <b>Customize</b>, then <b>Plugins</b>.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/claude-01.webp" alt="Claude Plugins page with the Add button." />
+        </li>
+        <li>
+          <div class="guide-text">
+            <h3>Click Add, then Upload plugin.</h3>
+            <p>The menu also shows Add custom connector. Do not use that for the skill.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/claude-02.webp" alt="Claude Add menu with Upload plugin." />
+        </li>
+        <li>
+          <div class="guide-text">
+            <h3>Drop the skill file in the Plugin file box.</h3>
+            <p>Drag the zip here, or click browse. The top-level file must be <code>SKILL.md</code>.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/claude-03.webp" alt="Claude Plugin file drop area." />
+        </li>
+        <li>
+          <div class="guide-text">
+            <h3>Choose the file.</h3>
+            <p>Pick <code>video-replication-claude</code> from your Downloads folder, then click <b>Open</b>.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/claude-04.webp" alt="Windows file picker with the video-replication-claude file selected." />
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="guide-panel" id="guideChatgpt" hidden>
+      <ol class="guide-steps">
+        <li>
+          <div class="guide-text">
+            <h3>Open ChatGPT and go to Plugins.</h3>
+            <p>Click <b>Add</b> at the top right.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/chatgpt-01.webp" alt="ChatGPT Plugins page with the Add button." />
+        </li>
+        <li>
+          <div class="guide-text">
+            <h3>Click Upload plugin archive.</h3>
+            <p>Pick the zip file you downloaded.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/chatgpt-02.webp" alt="ChatGPT Add menu with Upload plugin archive." />
+        </li>
+        <li>
+          <div class="guide-text">
+            <h3>Upload the file.</h3>
+            <p>Drag the zip into the <b>New Plugin</b> box, or click <b>click to upload</b>. Then click <b>Add plugin</b>.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/chatgpt-03.webp" alt="ChatGPT New Plugin box with the upload area." />
+        </li>
+        <li>
+          <div class="guide-text">
+            <h3>Choose the file.</h3>
+            <p>Pick <code>video-replication-gpt</code> from your Downloads folder, then click <b>Open</b>.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/chatgpt-04.webp" alt="Windows file picker with the video-replication-gpt file selected." />
+        </li>
+      </ol>
+    </div>
+
+    <div class="guide-panel" id="guideFreebuff" hidden>
+      <ol class="guide-steps">
+        <li>
+          <div class="guide-text">
+            <h3>Open Freebuff, then go to settings, then Skills.</h3>
+            <p>Open your Freebuff, go to settings and click <b>Skills</b> in the sidebar.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/freebuff-01.webp" alt="Freebuff sidebar with Skills selected." />
+        </li>
+        <li>
+          <div class="guide-text">
+            <h3>Click Upload skill.</h3>
+            <p>This opens a file picker.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/freebuff-02.webp" alt="Freebuff Skills page with Upload button." />
+        </li>
+        <li>
+          <div class="guide-text">
+            <h3>Choose the file.</h3>
+            <p>Pick <code>video-replication-freebuff</code> from your Downloads folder, then click <b>Open</b>.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/freebuff-03.webp" alt="Windows file picker with the video-replication-freebuff file selected." />
+        </li>
+        <li>
+          <div class="guide-text">
+            <h3>Turn on video-replication.</h3>
+            <p>The skill is now on. Say: “use the video-replication skill” and attach the reel.</p>
+          </div>
+          <img class="guide-shot" src="assets/screenshots/freebuff-04.webp" alt="video-replication skill turned on." />
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="section-head">
+      <p class="eyebrow">06 — The files</p>
+      <h2>Three files.</h2>
+    </div>
+    <div class="grid grid-3">
+      <article class="card dl-card">
+        <div class="dl-head">
+          <img src="assets/logos/claude.svg" alt="" width="20" height="20" />
+          <h3>Claude</h3>
+        </div>
+        <p class="dl-file">video-replication-claude.zip</p>
+        <p>Skill folder with frontmatter. Copy to <code>.claude/skills/video-replication/</code>.</p>
+        <a class="dl-link" href="assets/video-replication-claude.zip" download>Download</a>
+      </article>
+      <article class="card dl-card">
+        <div class="dl-head">
+          <img class="badge-logo" src="assets/logos/freebuff.png" alt="Freebuff" width="87" height="22" />
+        </div>
+        <p class="dl-file">video-replication-freebuff.zip</p>
+        <p>Same skill, written for your project folder.</p>
+        <a class="dl-link" href="assets/video-replication-freebuff.zip" download>Download</a>
+      </article>
+      <article class="card dl-card">
+        <div class="dl-head">
+          <img src="assets/logos/gpt.svg" alt="" width="20" height="20" />
+          <h3>GPT</h3>
+        </div>
+        <p class="dl-file">video-replication-gpt.md</p>
+        <p>Instructions for a custom GPT or a project.</p>
+        <a class="dl-link" href="assets/video-replication-gpt.md" download>Download</a>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span class="foot-brand"><img src="assets/logo.svg" alt="" width="20" height="20" />Third Eye</span>
+  <span>Your AI can finally watch reels.</span>
+  <span class="foot-end">
+    <a class="foot-discord" href="https://discord.com/invite/chhxy399ec" target="_blank" rel="noopener" aria-label="Join the Discord">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.01c.12.098.246.198.373.292a.077.077 0 0 1-.007.127 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
+    </a>
+    <span class="foot-made">created by cl66y</span>
+  </span>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" alt="" />
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
